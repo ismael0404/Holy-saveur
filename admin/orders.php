@@ -2,8 +2,8 @@
 /**
  * HOLY SAVEUR - Admin Gestion des Commandes
  */
-$pageTitle = 'Commandes';
-require_once 'includes/admin-header.php';
+require_once __DIR__ . '/../includes/functions.php';
+requireAdmin();
 
 $db = getDB();
 $action = $_GET['action'] ?? 'list';
@@ -46,6 +46,9 @@ if ($action === 'view' && $id > 0) {
     $stmt = $db->prepare("SELECT oi.*, p.nom, p.image FROM order_items oi JOIN products p ON oi.product_id = p.id WHERE oi.order_id = ?");
     $stmt->execute([$id]);
     $items = $stmt->fetchAll();
+
+    $pageTitle = 'Détails Commande ' . $order['numero_commande'];
+    require_once 'includes/admin-header.php';
     ?>
 
     <a href="<?= BASE_URL ?>/admin/orders.php" style="color:var(--text-muted);font-size:0.9rem;display:inline-flex;align-items:center;gap:6px;margin-bottom:20px;">
@@ -119,6 +122,9 @@ if ($action === 'view' && $id > 0) {
 
     <?php require_once 'includes/admin-footer.php'; exit;
 }
+
+$pageTitle = 'Commandes';
+require_once 'includes/admin-header.php';
 
 // Filtres
 $statusFilter = $_GET['status'] ?? '';
