@@ -1,0 +1,11 @@
+<?php
+/**
+ * HOLY SAVEUR - Déconnexion
+ */
+require_once 'includes/auth.php';
+
+$auth = new Auth();
+$auth->logout();
+
+header('Location: ' . BASE_URL . '/login.php');
+exit;
